@@ -319,31 +319,20 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         speak(answer)
     }
 
-    private fun speak(message: String) {
-        if (ttsReady) {
-            tts?.speak(
-                message,
-                TextToSpeech.QUEUE_FLUSH,
-                null,
-                "jarvis_reply"
-            )
-        }
+    
+private fun speak(message: String) {
+    if (ttsReady) {
+        tts?.speak(
+            message,
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            "jarvis_sophisticated_voice"
+        )
     }
+}
 
-    override fun onInit(result: Int) {
-        if (result == TextToSpeech.SUCCESS) {
-            val available = tts?.setLanguage(Locale("pt", "BR"))
-                ?: TextToSpeech.LANG_MISSING_DATA
 
-            ttsReady = available != TextToSpeech.LANG_MISSING_DATA &&
-                    available != TextToSpeech.LANG_NOT_SUPPORTED
-
-            if (ttsReady) {
-                tts?.setSpeechRate(0.90f)
-                tts?.setPitch(0.82f)
-            }
-        }
-    }
+    
 
     override fun onRequestPermissionsResult(
         requestCode: Int,
@@ -361,6 +350,24 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             status.text = "A permissão do microfone é necessária."
         }
     }
+
+override fun onInit(result: Int) {
+    if (result == TextToSpeech.SUCCESS) {
+
+        val languageResult =
+            tts?.setLanguage(Locale("pt", "BR"))
+
+        ttsReady =
+            languageResult != null &&
+            languageResult >= TextToSpeech.LANG_AVAILABLE
+
+        if (ttsReady) {
+            // Voz mais natural e sofisticada
+            tts?.setSpeechRate(0.88f)
+            tts?.setPitch(0.94f)
+        }
+    }
+}
 
     override fun onDestroy() {
         listening = false
